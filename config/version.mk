@@ -33,5 +33,4 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.zeroone.display.version=$(LINEAGE_DISPLAY_VERSION) \
     ro.zeroone.build.version=$(LINEAGE_VERSION) \
     ro.zeroone.build.variant=$(DERPFEST_BUILD_VARIANT) \
-    ro.zeroone.releasetype=$(DERPFEST_BUILD_TYPE) \
-    ro.zeroone.device=$(LINEAGE_BUILD)
+    ro.zeroone.releasetype=$(DERPFEST_BUILD_TYPE)
