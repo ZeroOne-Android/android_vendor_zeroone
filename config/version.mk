@@ -29,6 +29,7 @@ LINEAGE_DISPLAY_VERSION := ZeroOne-v$(ZEROONE_VERSION)-$(LINEAGE_BUILD)
 
 # ZeroOne version properties
 PRODUCT_PRODUCT_PROPERTIES += \
+    ro.lineage.version=$(LINEAGE_VERSION) \
     ro.zeroone.version=$(ZEROONE_VERSION) \
     ro.zeroone.display.version=$(LINEAGE_DISPLAY_VERSION) \
     ro.zeroone.build.version=$(LINEAGE_VERSION) \
