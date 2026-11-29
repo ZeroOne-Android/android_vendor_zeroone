@@ -158,6 +158,16 @@ PRODUCT_PACKAGES += \
     derp_bootanimation_dark
 endif
 
+# Extra boot animation styles picked in ZeroOne Customizations (installed as
+# /product/media/bootanimation-<style>[-dark].zip). They come with the
+# default animation; set ZEROONE_BOOTANIMATION_STYLES in the device makefile
+# to a subset, or to empty, to save space.
+ZEROONE_BOOTANIMATION_STYLES ?= pulse orbit binary
+ifeq ($(DERP_BOOTANIMATION),default)
+PRODUCT_PACKAGES += \
+    $(foreach s,$(ZEROONE_BOOTANIMATION_STYLES),zeroone_bootanimation_$(s) zeroone_bootanimation_$(s)_dark)
+endif
+
 ifneq ($(TARGET_DISABLE_EPPE),true)
 # Require all requested packages to exist
 # AOSP 17 product makefiles list two Google-internal modules that have no
