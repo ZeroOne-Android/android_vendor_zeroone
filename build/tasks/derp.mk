@@ -39,9 +39,9 @@ $(LINEAGE_TARGET_PACKAGE): $(INTERNAL_OTA_PACKAGE_TARGET)
 	@echo -e ${CL_CYN}"              ZeroOne OS  •  Android 17 (DerpFest fork)       "
 	@echo -e ${CL_RST}"  ────────────────────────────────────────────────────────────"
 	@echo -e ""
-	@echo -e "  zip:    "$(LINEAGE_TARGET_PACKAGE)
-	@echo -e "  sha256: `cat $(LINEAGE_TARGET_PACKAGE).sha256sum | cut -d ' ' -f 1`"
-	@echo -e "  size:   `ls -lah $(LINEAGE_TARGET_PACKAGE) | cut -d ' ' -f 5`"
+	@echo -e "zip: "$(LINEAGE_TARGET_PACKAGE)
+	@echo -e "sha256: `cat $(LINEAGE_TARGET_PACKAGE).sha256sum | cut -d ' ' -f 1`"
+	@echo -e "size:`ls -lah $(LINEAGE_TARGET_PACKAGE) | cut -d ' ' -f 5`"
 	@echo -e "" >&2
 
 .PHONY: zeroone derp
