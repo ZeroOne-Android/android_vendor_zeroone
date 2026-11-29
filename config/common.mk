@@ -136,9 +136,9 @@ PRODUCT_RESTRICT_VENDOR_FILES := false
 
 # Boot animation.
 # DERP_BOOTANIMATION selects which animation is installed:
-#   none     nothing from this tree (the default)
-#   default  Monet light and dark animations
+#   default  ZeroOne Monet light and dark animations (the default)
 #   legacy   the previous animation for both theme files
+#   none     nothing from this tree
 # USE_LEGACY_BOOTANIMATION := true still selects legacy when
 # DERP_BOOTANIMATION is left unset. Set either variable in the device makefile.
 DERP_BOOTANIMATION := $(strip $(DERP_BOOTANIMATION))
@@ -146,7 +146,7 @@ ifeq ($(DERP_BOOTANIMATION),)
   ifneq ($(filter true,$(USE_LEGACY_BOOTANIMATION)),)
     DERP_BOOTANIMATION := legacy
   else
-    DERP_BOOTANIMATION := none
+    DERP_BOOTANIMATION := default
   endif
 endif
 ifeq ($(filter default legacy none,$(DERP_BOOTANIMATION)),)

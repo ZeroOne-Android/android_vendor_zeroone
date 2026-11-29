@@ -1,5 +1,6 @@
 # Copyright (C) 2017 Unlegacy-Android
 # Copyright (C) 2017,2020 The LineageOS Project
+# Copyright (C) 2026 ZeroOne OS
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -14,7 +15,7 @@
 # limitations under the License.
 
 # -----------------------------------------------------------------
-# DerpFest OTA update package
+# ZeroOne OS OTA update package
 
 LINEAGE_TARGET_PACKAGE := $(PRODUCT_OUT)/$(LINEAGE_VERSION).zip
 
@@ -26,27 +27,23 @@ $(LINEAGE_TARGET_PACKAGE): $(INTERNAL_OTA_PACKAGE_TARGET)
 	$(hide) ./vendor/lineage/tools/generate_json_build_info.sh $(LINEAGE_TARGET_PACKAGE)
 	$(hide) rm -rf $(call intermediates-dir-for,PACKAGING,target_files)
 	@echo -e ""
-	@echo -e "${cya}Building ${bldcya}DerpFest ${txtrst}";
+	@echo -e "${cya}Building ${bldcya}ZeroOne OS${txtrst}"
 	@echo -e ""
-	@echo -e ${CL_CYN}"█████▄ ▓█████  ██▀███   ██▓███    █████▒▓█████   ██████ ▄▄▄█████▓ "
-	@echo -e ${CL_CYN}"▒██▀ ██▌▓█   ▀ ▓██ ▒ ██▒▓██░  ██▒▓██   ▒ ▓█   ▀ ▒██    ▒ ▓  ██▒ ▓▒"
-	@echo -e ${CL_CYN}"░██   █▌▒███   ▓██ ░▄█ ▒▓██░ ██▓▒▒████ ░ ▒███   ░ ▓██▄   ▒ ▓██░ ▒░"
-	@echo -e ${CL_CYN}"░▓█▄   ▌▒▓█  ▄ ▒██▀▀█▄  ▒██▄█▓▒ ▒░▓█▒  ░ ▒▓█  ▄   ▒   ██▒░ ▓██▓ ░ "
-	@echo -e ${CL_CYN}"░▒████▓ ░▒████▒░██▓ ▒██▒▒██▒ ░  ░░▒█░    ░▒████▒▒██████▒▒  ▒██▒ ░ "
-	@echo -e ${CL_CYN}" ▒▒▓  ▒ ░░ ▒░ ░░ ▒▓ ░▒▓░▒▓▒░ ░  ░ ▒ ░    ░░ ▒░ ░▒ ▒▓▒ ▒ ░  ▒ ░░   "
-	@echo -e ${CL_CYN}" ░ ▒  ▒  ░ ░  ░  ░▒ ░ ▒░░▒ ░      ░       ░ ░  ░░ ░▒  ░ ░    ░    "
-	@echo -e ${CL_CYN}" ░ ░  ░    ░     ░░   ░ ░░        ░ ░       ░   ░  ░  ░    ░      "
-	@echo -e ${CL_CYN}".................................................................."
-	@echo -e ${CL_CYN}"........................DerpFest AOSP............................."
-	@echo -e ${CL_CYN}".................... Based on Android 17 ........................."
-	@echo -e ${CL_RST}".................................................................."
-	@echo -e ${CL_YLW}"..................Its Done.........Getcha Some...................."
-	@echo -e ${CL_YLW}"...................Steady Fucking Derped Shit....................."
+	@echo -e ${CL_CYN}"  ███████╗███████╗██████╗  ██████╗  ██████╗ ███╗   ██╗███████╗"
+	@echo -e ${CL_CYN}"  ╚══███╔╝██╔════╝██╔══██╗██╔═══██╗██╔═══██╗████╗  ██║██╔════╝"
+	@echo -e ${CL_CYN}"    ███╔╝ █████╗  ██████╔╝██║   ██║██║   ██║██╔██╗ ██║█████╗  "
+	@echo -e ${CL_CYN}"   ███╔╝  ██╔══╝  ██╔══██╗██║   ██║██║   ██║██║╚██╗██║██╔══╝  "
+	@echo -e ${CL_CYN}"  ███████╗███████╗██║  ██║╚██████╔╝╚██████╔╝██║ ╚████║███████╗"
+	@echo -e ${CL_CYN}"  ╚══════╝╚══════╝╚═╝  ╚═╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═══╝╚══════╝"
+	@echo -e ${CL_RST}"  ────────────────────────────────────────────────────────────"
+	@echo -e ${CL_CYN}"              ZeroOne OS  •  Android 17 (DerpFest fork)       "
+	@echo -e ${CL_RST}"  ────────────────────────────────────────────────────────────"
 	@echo -e ""
-	@echo -e "zip: "$(LINEAGE_TARGET_PACKAGE)
-	@echo -e "sha256: `cat $(LINEAGE_TARGET_PACKAGE).sha256sum | cut -d ' ' -f 1`"
-	@echo -e "size:`ls -lah $(LINEAGE_TARGET_PACKAGE) | cut -d ' ' -f 5`"
+	@echo -e "  zip:    "$(LINEAGE_TARGET_PACKAGE)
+	@echo -e "  sha256: `cat $(LINEAGE_TARGET_PACKAGE).sha256sum | cut -d ' ' -f 1`"
+	@echo -e "  size:   `ls -lah $(LINEAGE_TARGET_PACKAGE) | cut -d ' ' -f 5`"
 	@echo -e "" >&2
 
-.PHONY: derp
+.PHONY: zeroone derp
+zeroone: $(LINEAGE_TARGET_PACKAGE) $(DEFAULT_GOAL)
 derp: $(LINEAGE_TARGET_PACKAGE) $(DEFAULT_GOAL)

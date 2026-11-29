@@ -1,6 +1,6 @@
 #!/bin/bash
 # shellcheck enable=avoid-nullary-conditions
-# Script to generate JSON build information for DerpFest builds
+# Script to generate JSON build information for ZeroOne OS builds
 
 # Colors for terminal output
 GREEN="\033[1;32m"

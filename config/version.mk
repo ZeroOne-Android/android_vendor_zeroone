@@ -1,10 +1,14 @@
-# Increase DerpFest Version with each major release.
-DERPFEST_VERSION := 17
+# Increase ZeroOne Version with each major release.
+ZEROONE_VERSION := 17
+DERPFEST_VERSION := $(ZEROONE_VERSION)
 
-DERPFEST_BUILD_DATE := $(shell date -u +%Y%m%d)
+ZEROONE_BUILD_DATE := $(shell date -u +%Y%m%d)
+DERPFEST_BUILD_DATE := $(ZEROONE_BUILD_DATE)
 
-# Allow DERPFEST_BUILD_TYPE to be set from the environment, default to Community
-ifdef DERPFEST_BUILD_TYPE
+# Allow ZEROONE_BUILD_TYPE / DERPFEST_BUILD_TYPE from the environment, default to Community
+ifdef ZEROONE_BUILD_TYPE
+  DERPFEST_BUILD_TYPE := $(strip $(ZEROONE_BUILD_TYPE))
+else ifdef DERPFEST_BUILD_TYPE
   DERPFEST_BUILD_TYPE := $(strip $(DERPFEST_BUILD_TYPE))
 else
   DERPFEST_BUILD_TYPE := Community
@@ -18,13 +22,18 @@ else
 endif
 
 # Internal version
-LINEAGE_VERSION := DerpFest-v$(DERPFEST_VERSION)-$(shell date +%Y%m%d)-$(LINEAGE_BUILD)-$(DERPFEST_BUILD_TYPE)-$(DERPFEST_BUILD_VARIANT)
+LINEAGE_VERSION := ZeroOne-v$(ZEROONE_VERSION)-$(shell date +%Y%m%d)-$(LINEAGE_BUILD)-$(DERPFEST_BUILD_TYPE)-$(DERPFEST_BUILD_VARIANT)
 
 # Display version
-LINEAGE_DISPLAY_VERSION := DerpFest-v$(DERPFEST_VERSION)-$(LINEAGE_BUILD)
+LINEAGE_DISPLAY_VERSION := ZeroOne-v$(ZEROONE_VERSION)-$(LINEAGE_BUILD)
 
-# DerpFest version properties
+# ZeroOne version properties (with ro.derpfest.* retained for upstream compatibility)
 PRODUCT_PRODUCT_PROPERTIES += \
+    ro.zeroone.version=$(ZEROONE_VERSION) \
+    ro.zeroone.display.version=$(LINEAGE_DISPLAY_VERSION) \
+    ro.zeroone.build.version=$(LINEAGE_VERSION) \
+    ro.zeroone.build.variant=$(DERPFEST_BUILD_VARIANT) \
+    ro.zeroone.releasetype=$(DERPFEST_BUILD_TYPE) \
     ro.derpfest.version=$(DERPFEST_VERSION) \
     ro.derpfest.display.version=$(LINEAGE_DISPLAY_VERSION) \
     ro.derpfest.build.version=$(LINEAGE_VERSION) \
