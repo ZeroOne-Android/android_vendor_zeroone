@@ -43,7 +43,7 @@ PRODUCT_COPY_FILES += \
 
 # Legal
 PRODUCT_PRODUCT_PROPERTIES += \
-    ro.derpfestlegal.url=https://derpfest.org/privacy
+    ro.zeroonelegal.url=https://github.com/ZeroOne-Android
 
 # Display
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
